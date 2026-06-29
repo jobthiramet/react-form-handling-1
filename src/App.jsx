@@ -1,13 +1,25 @@
+import { useState } from "react";
 import "./App.css";
-import ProductForm from "./components/productForm";
 
 function App() {
+  const [greeting, setGreeting] = useState("Greeting Message");
+  const [input, setInput] = useState("");
+
   return (
     <div className="App">
-      <div className="app-wrapper">
-        <h1 className="app-title">Create Product</h1>
+      <div className="greeting-container">{greeting}</div>
+      <div className="input-container">
+        <label htmlFor="greeting-message">New Greeting Message</label>
+        <input
+          id="greeting-message"
+          type="text"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+        />
       </div>
-      <ProductForm />
+      <div className="buttons">
+        <button onClick={() => setGreeting(input)}>Update text</button>
+      </div>
     </div>
   );
 }
